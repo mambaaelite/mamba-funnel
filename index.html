@@ -63,6 +63,25 @@ p{margin:0 0 12px}
 .sumc .sr b{text-align:right;font-weight:700}
 .sumc .sr.red b{color:var(--warn)}
 </style>
+<style>
+.gal figure.flip{padding:0;overflow:visible;background:none;border:0;perspective:1200px;cursor:pointer;outline:none}
+.gal .fc{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.gal figure.on .fc{transform:rotateY(180deg)}
+.gal .ff,.gal .fb{position:absolute;inset:0;border-radius:14px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.gal .ff{background:#14120E}
+.gal .fb{transform:rotateY(180deg);background:linear-gradient(160deg,#1C1914,#0B0A08);border:1px solid var(--gold);padding:16px 16px 14px;display:flex;flex-direction:column;text-align:left;color:var(--ink)}
+.gal .fb h4{margin:0 0 4px;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.gal .fb .pl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:8px}
+.gal .fb p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mut);overflow:auto}
+.gal .fb .bk{margin-top:auto;padding-top:10px;font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.gal .fb .go{margin-top:12px;padding:12px 14px;font-size:13px;text-align:center}
+.gal .tap{position:absolute;top:10px;right:10px;z-index:2;background:rgba(11,10,8,.75);border:1px solid var(--gold);color:var(--gold);border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px}
+.gal .guide .ff{background:radial-gradient(circle at 30% 20%,rgba(201,168,92,.35),transparent 55%),linear-gradient(160deg,#2A241A,#0B0A08);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;border:1px solid var(--gold)}
+.gal .guide .ff b{font-size:20px;font-weight:900;line-height:1.15;text-transform:uppercase}
+.gal .guide .ff span{color:var(--mut);font-size:13px;margin-top:6px}
+@media(max-width:820px){.gal .fb p{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.gal .fc{transition:none}}
+</style>
 </head>
 <body>
 <style>
@@ -345,7 +364,7 @@ details p{color:var(--mut)}
 
 <section class="band"><div class="wrap">
  <h2>Inside a Mamba session</h2>
- <p class="sub">Every exercise has a reason, and it ties back to your MOT: movement quality, balance, stability, strength and power. First we get you out of pain. Then we make you stronger, quicker and harder to injure.</p>
+ <p class="sub">Tap any photo to flip it and see what it means. Every exercise has a reason, and it ties back to your MOT: movement quality, balance, stability, strength and power. First we get you out of pain. Then we make you stronger, quicker and harder to injure.</p>
  <div class="gal"><figure class="ph"><img src="img/r-3657790e52.webp" alt="Finding the real cause" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Finding the real cause</figcaption></figure><figure class="ph"><img src="img/r-d496f9ce84.webp" alt="Shoulder control with a resistance band" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Shoulder control</figcaption></figure><figure class="ph"><img src="img/r-5c7094b258.webp" alt="Movement quality for your sport" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Movement quality for your sport</figcaption></figure><figure class="ph"><img src="img/r-1147f461e5.webp" alt="Hip stability work" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Hip stability work</figcaption></figure><figure class="ph"><img src="img/balance-stability.webp" alt="Balance and stability work" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Balance and stability</figcaption></figure><figure class="ph"><img src="img/balance-stability-2.webp" alt="Balance and control work" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Balance and control</figcaption></figure><figure class="ph"><img src="img/r-97baceb26f.webp" alt="Core strength" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Core strength</figcaption></figure><figure class="ph"><img src="img/r-7f579856ea.webp" alt="Body control" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>Body control</figcaption></figure><figure class="ph"><img src="img/r-01d3fde4d5.webp" alt="The Mamba squad" loading="lazy" decoding="async" onerror="this.remove()"><figcaption>The Mamba squad</figcaption></figure></div>
 </div></section>
 
@@ -904,6 +923,7 @@ function render(anim=true){
   <div class="sumc">${sumCard(txt)}</div>
   ${S.path=='rehab'&&S.scans.length&&!S.scans.includes('No scans')?'<div class="note">Send me your '+esc(S.scans.join(' and '))+' report before the call.</div>':''}
   <a class="go" href="${BOOKING_URL}" target="_blank" rel="noopener">Book your free call</a>
+  <div class="route" style="margin-top:22px"><span>+</span><div><b>Booked? Get your PAS before the call</b><p>Your PAS (Peak Athletic Score) is a free 2-minute quiz. It scores how well your body recovers, out of 100: sleep, food, water and stress. Do it once you've booked and I'll go through your score on the same call. No second call needed.</p><a class="go ghost" href="${PAS_URL}?booked=1&amp;src=bodycheck" target="_blank" rel="noopener">Get my PAS score</a></div></div>
   <div class="btnrow"><button class="go ghost" id="copy">Copy summary</button><button class="go ghost" id="again">Start again</button></div>`;return}
 }
 function kindBars(live){if(!S.region||!REG[S.region])return '';const k=kindTotals();const mx=Math.max(1,...Object.values(k));if(live&&mx<=1)return '';
@@ -1029,6 +1049,39 @@ function hloop(n){const dt=Math.min(.05,(n-hl)/1000||0);hl=n;if(hon&&!document.h
 if(reduce){hT=4;hframe(0)}else requestAnimationFrame(hloop);
 const car=$('#car');$('#cp').onclick=()=>car.scrollBy({left:-260,behavior:'smooth'});$('#cn').onclick=()=>car.scrollBy({left:260,behavior:'smooth'});
 }
+</script>
+<script>
+(function(){
+var GUIDE='https://mambaaelite.com/e-book-optimisation-lite';
+var F={
+'Finding the real cause':['Step 1 of the Mamba way','Before you do a single exercise, I find out why it hurts. I check above and below the sore spot, how you move, and what your sport asks of your body. Most rehab treats where it hurts. I treat where it starts.'],
+'Shoulder control':['MOT pillar 4: joint control','Your shoulder blade is the base your arm works from. If it doesn’t sit and move well, your shoulder takes the hit. We train the small muscles that keep it steady, so you can push, pull, hold players off and fall without pain.'],
+'Movement quality for your sport':['MOT pillar 4: movement','Moving well, not just moving more. I break down how you run, cut, land and turn, then clean up the bits that leak power or put stress on your joints. Better movement means more speed and fewer injuries.'],
+'Hip stability work':['MOT pillar 3: stability','Your hips are your engine room. When they’re strong and steady, your knees, back and ankles don’t have to cover for them. This is exactly how I came back from my broken hip socket: stable hips first, then speed.'],
+'Balance and stability':['MOT pillar 3: balance','Football is played on one leg. Balance work teaches your body to stay steady when you land, get bumped or change direction. That protects your ankles and knees, and makes you harder to knock off the ball.'],
+'Balance and control':['MOT pillar 3 and 4','Control is balance under pressure: keeping your joints in the right line when you’re tired, off balance or moving fast. It’s what stops a twist turning into an injury in the 85th minute.'],
+'Core strength':['MOT pillar 2: strength','Your core links your top half to your bottom half. A strong core passes force from the ground into your sprint, your shot and your tackle, and it protects your lower back while you do it.'],
+'Body control':['MOT pillar 5: power','Being in charge of your whole body at speed. We put strength, balance and control together so you can produce force, absorb it when you land, and react first. This is where rehab turns into performance.'],
+'The Mamba squad':['The Mamba way','You’re not doing it alone. Players from grassroots to pro follow the same method: find the root, fix it, build it back into your sport, then retest to prove it worked. Pain to pro.']
+};
+var gal=document.querySelector('.gal'); if(!gal) return;
+var g=document.createElement('figure'); g.className='ph guide'; g.innerHTML='<figcaption style="display:none">Optimising your internal health</figcaption>'; gal.appendChild(g);
+F['Optimising your internal health']=['Inside: your PAS','Your outside is only half of it. Sleep, gut, water, food and stress decide how fast you recover and how well you play. My free guide shows you how to sort them, step by step.',1];
+gal.querySelectorAll('figure').forEach(function(f){
+ var cap=f.querySelector('figcaption'); if(!cap) return; var k=cap.textContent.trim(), t=F[k]; if(!t) return;
+ var fc=document.createElement('div'); fc.className='fc';
+ var fr=document.createElement('div'); fr.className='ff';
+ while(f.firstChild) fr.appendChild(f.firstChild);
+ if(f.classList.contains('guide')){fr.innerHTML='<b>Optimising your internal health</b><span>Free guide · tap to see what’s inside</span>';}
+ var tag=document.createElement('span'); tag.className='tap'; tag.textContent='Tap ↻'; fr.appendChild(tag);
+ var bk=document.createElement('div'); bk.className='fb';
+ bk.innerHTML='<div class="pl">'+t[0]+'</div><h4>'+k+'</h4><p>'+t[1]+'</p>'+(t[2]?'<a class="go" href="'+GUIDE+'" target="_blank" rel="noopener">Get my free guide</a>':'')+'<div class="bk">Tap to flip back ↺</div>';
+ fc.appendChild(fr); fc.appendChild(bk); f.appendChild(fc);
+ f.classList.add('flip'); f.setAttribute('tabindex','0'); f.setAttribute('role','button'); f.setAttribute('aria-label',k+': tap to read more');
+ function tog(e){ if(e.target.closest('a')) return; f.classList.toggle('on'); f.setAttribute('aria-pressed',f.classList.contains('on')); }
+ f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e);} });
+});
+})();
 </script>
 </body>
 </html>
