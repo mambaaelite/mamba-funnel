@@ -745,7 +745,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnima
 
 /* ---------- deeper pain questions ---------- */
 const FEEL=[['sharp','Sharp or stabbing'],['ache','Dull ache'],['burn','Burning'],['tingle','Pins and needles or tingling'],['numb','Numb'],['throb','Throbbing'],['tight','Tight or stiff'],['deep','Deep, hard to point to'],['catch','Catches, clicks or locks']];
-const SPREAD=[['stay','No, it stays in one spot'],['around','It spreads around that area'],['down','It travels down my leg or arm'],['pastknee','It goes past my knee, into my shin or foot'],['shock','It shoots, like an electric shock'],['buttock','Into my buttock'],['groin','Into my groin'],['thigh','Down the front or side of my thigh'],['knee','Into my knee'],['neckup','Up into my neck or shoulder blade'],['arm','Down my arm, into my hand'],['moves','It moves about, or changes place']];
+const SPREAD=[['stay','Stays in one spot'],['around','Spreads around it'],['down','Down my leg or arm'],['pastknee','Past my knee, to shin or foot'],['shock','Shoots like a shock'],['buttock','Into my buttock'],['groin','Into my groin'],['thigh','Down my thigh'],['knee','Into my knee'],['neckup','Up to neck or shoulder blade'],['arm','Down my arm to my hand'],['moves','Moves about']];
 function referNote(){const s=S.spread||[],r=S.region,has=k=>s.includes(k);let t=[];
  if(r=='knee'&&(has('groin')||has('thigh')))t.push('Knee pain that comes with groin or thigh pain can actually be coming from the hip. The hip often sends pain down to the knee.');
  if((r=='hip')&&(has('knee')||has('thigh')))t.push('Hip problems often send pain down the thigh and into the knee, so the sore spot isn\'t always the cause.');
