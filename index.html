@@ -772,7 +772,7 @@ const SPR_BY={neck:['stay','around','head','shblade','upperarm','arm','shock','m
  lowback:['stay','around','buttock','groin','thigh','down','pastknee','shock','moves'],hip:['stay','around','groin','buttock','thigh','knee','lowbk','shock','moves'],
  hamstring:['stay','around','buttock','lowbk','pastknee','shock','moves'],thigh:['stay','around','groin','hipup','knee','shock','moves'],
  knee:['stay','around','thigh','hipup','shin','moves'],calf:['stay','around','kneeup','footdn','shock','moves'],ankle:['stay','around','shin','toes','shock','moves'],foot:['stay','around','toes','ankleup','shock','moves']};
-const SPR_LBL={down:'Down my leg',pastknee:'Past my knee, into my shin or foot'};
+const SPR_LBL={neckup:'Up into my neck',down:'Down my leg',pastknee:'Past my knee, into my shin or foot'};
 function spreadFor(){const ks=SPR_BY[S.region];if(!ks)return SPREAD;return ks.map(k=>{const f=SPREAD.find(x=>x[0]==k);return [k,SPR_LBL[k]||f[1]]})}
 function referNote(){const s=S.spread||[],r=S.region,has=k=>s.includes(k);let t=[];
  if(r=='knee'&&(has('groin')||has('thigh')))t.push('Knee pain that comes with groin or thigh pain can actually be coming from the hip. The hip often sends pain down to the knee.');
