@@ -445,7 +445,7 @@ details p{color:var(--mut)}
 const BOOKING_URL='https://mambaaelite.com/book-a-call';   // swap for the GoHighLevel booking calendar
 const PAS_URL='https://mambaaelite.com/quiz',GUIDE_URL='https://mambaaelite.com/e-book-optimisation-lite';
 const COURSE_URL='https://mambaaelite.com/products';   // swap for the six-month programme checkout page
-const WEBHOOK_URL='';                               // GoHighLevel webhook, once this lives on the website
+const WEBHOOK_URL='https://services.leadconnectorhq.com/hooks/vqT4w7xH9X3GCtdrBN7v/webhook-trigger/77ef78c2-26cc-4c7b-815a-35514aed3c08';                               // GoHighLevel webhook, once this lives on the website
 
 /* ---------- shared words ---------- */
 const SYM={sharp:'Sharp pain when I move it',ache:'Dull ache after training',stiff_am:'Stiff first thing in the morning',night:'Wakes me up at night',swell:'It swells up',bruise:'Bruising',click:'Clicks or clunks',pins:'Pins and needles or numbness',weak:'Feels weak',
@@ -987,7 +987,7 @@ function sendHook(){if(!WEBHOOK_URL||S.sent)return;S.sent=true;try{const d=S.d,r
   under_18:(d.age=='Under 16'||d.age=='16 to 17')?'yes':'no',age_group:d.age||'',sport_position:d.pos||'',level:S.level||'',coming_up:d.date||'',start:d.start||'',invest:d.inv||'',lead_temp:temp(),
   path:S.path,area:R?R.n+' ('+(S.side||'').toLowerCase()+')'+(sp?': '+sp[1]:''):(S.other||''),focus:q?q.n:'',
   bc_score:r.overall,bc_verdict:v.badge,bc_verdict_line:v.line,bc_weakest:r.weakest.n,bc_weakest_score:r.weakest.v,red_flags:S.flags.length?S.flags.map(i=>FLAGS[i]).join('; '):'none',
-  pain_type:S.kind?KINDTXT[S.kind][0]:'',possible_links:(S.links||[]).join('; '),scans:(S.scans||[]).join(', '),notes:notes()};
+  pain_type:S.kind?KINDTXT[S.kind][0]:'',possible_links:(S.links||[]).join('; '),scans:(S.scans||[]).join(', '),spread:(S.spread||[]).map(k=>{const f=SPREAD.find(x=>x[0]==k);return f?f[1]:k}).join(', '),notes:notes()};
  all.forEach((p,i)=>{pay['bc_p'+(i+1)+'_name']=p.n;pay['bc_p'+(i+1)+'_score']=p.v});
  fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pay),keepalive:true}).catch(()=>{})}catch(e){}}
 
