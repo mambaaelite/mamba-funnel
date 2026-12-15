@@ -1089,7 +1089,7 @@ function open(f,k){var t=F[k],img=f.querySelector('img');last=f;
  var fx=document.createElement('div');fx.className='fx';fx.setAttribute('role','dialog');fx.setAttribute('aria-modal','true');fx.setAttribute('aria-label',k);
  fx.innerHTML='<div class="fxc">'+(img?'<div class="im"><img src="'+img.getAttribute('src')+'" alt=""></div>':'<div class="gd"></div>')+'<div class="in"><div class="pl">'+t[0]+'</div><h3>'+k+'</h3><p>'+t[1]+'</p>'+(t[2]?'<a class="go" href="'+GUIDE+'" target="_blank" rel="noopener">Get my free guide</a>':'')+'<button class="cl" type="button">Flip back ↺</button></div></div>';
  document.body.appendChild(fx);document.body.style.overflow='hidden';
- requestAnimationFrame(function(){requestAnimationFrame(function(){fx.classList.add('on');});});
+ fx.offsetWidth;setTimeout(function(){fx.classList.add('on');},30);
  fx.addEventListener('click',function(e){if(e.target===fx||e.target.closest('.cl'))close(fx);});
  fx.addEventListener('keydown',function(e){if(e.key==='Escape')close(fx);});
  fx.querySelector('.cl').focus();}
