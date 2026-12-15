@@ -64,7 +64,7 @@ p{margin:0 0 12px}
 .sumc .sr.red b{color:var(--warn)}
 </style>
 <style>
-.gal figure.flip{padding:0;overflow:visible;background:none;border:0;perspective:1200px;cursor:pointer;outline:none}
+.gal figure.flipx{cursor:pointer}.gal .guide{border:1px solid var(--gold)}.gal .guide .ff{display:flex;flex-direction:column;justify-content:flex-end;padding:18px}.gal figure.flip{padding:0;overflow:visible;background:none;border:0;perspective:1200px;cursor:pointer;outline:none}
 .gal .fc{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
 .gal figure.on .fc{transform:rotateY(180deg)}
 .gal .ff,.gal .fb{position:absolute;inset:0;border-radius:14px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
@@ -1050,36 +1050,55 @@ if(reduce){hT=4;hframe(0)}else requestAnimationFrame(hloop);
 const car=$('#car');$('#cp').onclick=()=>car.scrollBy({left:-260,behavior:'smooth'});$('#cn').onclick=()=>car.scrollBy({left:260,behavior:'smooth'});
 }
 </script>
+<style>
+.fx{position:fixed;inset:0;z-index:9999;background:rgba(11,10,8,.88);display:flex;align-items:center;justify-content:center;padding:16px;perspective:1400px;opacity:0;transition:opacity .3s}
+.fx.on{opacity:1}
+.fxc{width:min(520px,100%);max-height:94vh;overflow:auto;background:linear-gradient(160deg,#1C1914,#0B0A08);border:1px solid var(--gold);border-radius:18px;transform:rotateY(-100deg) scale(.8);transition:transform .6s cubic-bezier(.2,.8,.2,1);color:var(--ink)}
+.fx.on .fxc{transform:none}
+.fxc .im{height:min(34vh,260px);background:#14120E}
+.fxc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.fxc .gd{height:120px;background:radial-gradient(circle at 30% 20%,rgba(201,168,92,.45),transparent 60%),linear-gradient(160deg,#2A241A,#0B0A08)}
+.fxc .in{padding:22px 22px 20px}
+.fxc .pl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:8px}
+.fxc h3{margin:0 0 12px;font-size:26px;line-height:1.1;font-weight:900;text-transform:uppercase}
+.fxc p{margin:0;font-size:18px;line-height:1.55;color:#E6DFCF}
+.fxc .go{display:block;width:100%;margin-top:18px;text-align:center}
+.fxc .cl{display:block;width:100%;margin-top:12px;background:none;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:13px;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.fxc{transition:none}.fx{transition:none}}
+</style>
 <script>
 (function(){
 var GUIDE='https://mambaaelite.com/e-book-optimisation-lite';
 var F={
-'Finding the real cause':['Step 1 of the Mamba way','Before you do a single exercise, I find out why it hurts. I check above and below the sore spot, how you move, and what your sport asks of your body. Most rehab treats where it hurts. I treat where it starts.'],
-'Shoulder control':['MOT pillar 4: joint control','Your shoulder blade is the base your arm works from. If it doesn’t sit and move well, your shoulder takes the hit. We train the small muscles that keep it steady, so you can push, pull, hold players off and fall without pain.'],
-'Movement quality for your sport':['MOT pillar 4: movement','Moving well, not just moving more. I break down how you run, cut, land and turn, then clean up the bits that leak power or put stress on your joints. Better movement means more speed and fewer injuries.'],
-'Hip stability work':['MOT pillar 3: stability','Your hips are your engine room. When they’re strong and steady, your knees, back and ankles don’t have to cover for them. This is exactly how I came back from my broken hip socket: stable hips first, then speed.'],
-'Balance and stability':['MOT pillar 3: balance','Football is played on one leg. Balance work teaches your body to stay steady when you land, get bumped or change direction. That protects your ankles and knees, and makes you harder to knock off the ball.'],
-'Balance and control':['MOT pillar 3 and 4','Control is balance under pressure: keeping your joints in the right line when you’re tired, off balance or moving fast. It’s what stops a twist turning into an injury in the 85th minute.'],
-'Core strength':['MOT pillar 2: strength','Your core links your top half to your bottom half. A strong core passes force from the ground into your sprint, your shot and your tackle, and it protects your lower back while you do it.'],
-'Body control':['MOT pillar 5: power','Being in charge of your whole body at speed. We put strength, balance and control together so you can produce force, absorb it when you land, and react first. This is where rehab turns into performance.'],
-'The Mamba squad':['The Mamba way','You’re not doing it alone. Players from grassroots to pro follow the same method: find the root, fix it, build it back into your sport, then retest to prove it worked. Pain to pro.']
+'Finding the real cause':['Step 1 of the Mamba way','Before any exercise, I find out why it hurts. I check above and below the sore spot, because most pain starts somewhere else.'],
+'Shoulder control':['MOT: joint control','Your shoulder blade is the base your arm works from. We train the small muscles that keep it steady, so you can push, pull and hold players off without pain.'],
+'Movement quality for your sport':['MOT: movement','Moving well, not just moving more. I clean up how you run, cut, land and turn, so you’re faster and get injured less.'],
+'Hip stability work':['MOT: stability','Your hips are your engine room. Stable hips mean your knees, back and ankles don’t have to cover for them. It’s how I came back from my broken hip.'],
+'Balance and stability':['MOT: balance','Football is played on one leg. Balance work keeps you steady when you land, get bumped or turn, which protects your ankles and knees.'],
+'Balance and control':['MOT: balance and control','Control is balance under pressure. It keeps your joints in line when you’re tired or off balance, so a twist doesn’t turn into an injury.'],
+'Core strength':['MOT: strength','Your core links your top half to your bottom half. A strong core puts more power into your sprint, shot and tackle, and protects your back.'],
+'Body control':['MOT: power','Strength, balance and control, all at speed. You learn to push, land and react first. This is where rehab turns into performance.'],
+'The Mamba squad':['The Mamba way','Players from grassroots to pro, all on the same method: find the root, fix it, build it back into your sport, then retest. Pain to pro.'],
+'Optimising your internal health':['Inside: your PAS','Your outside is only half of it. Sleep, gut, water, food and stress decide how fast you recover. My free guide shows you how to sort them.',1]
 };
 var gal=document.querySelector('.gal'); if(!gal) return;
-var g=document.createElement('figure'); g.className='ph guide'; g.innerHTML='<figcaption style="display:none">Optimising your internal health</figcaption>'; gal.appendChild(g);
-F['Optimising your internal health']=['Inside: your PAS','Your outside is only half of it. Sleep, gut, water, food and stress decide how fast you recover and how well you play. My free guide shows you how to sort them, step by step.',1];
+var g=document.createElement('figure'); g.className='ph guide'; g.innerHTML='<div class="ff" style="position:absolute;inset:0;border-radius:14px;overflow:hidden"><b>Optimising your internal health</b><span>Free guide · tap to see more</span></div><figcaption style="display:none">Optimising your internal health</figcaption>'; gal.appendChild(g);
+var last=null;
+function close(fx){fx.classList.remove('on');document.body.style.overflow='';setTimeout(function(){fx.remove();if(last)last.focus();},450);}
+function open(f,k){var t=F[k],img=f.querySelector('img');last=f;
+ var fx=document.createElement('div');fx.className='fx';fx.setAttribute('role','dialog');fx.setAttribute('aria-modal','true');fx.setAttribute('aria-label',k);
+ fx.innerHTML='<div class="fxc">'+(img?'<div class="im"><img src="'+img.getAttribute('src')+'" alt=""></div>':'<div class="gd"></div>')+'<div class="in"><div class="pl">'+t[0]+'</div><h3>'+k+'</h3><p>'+t[1]+'</p>'+(t[2]?'<a class="go" href="'+GUIDE+'" target="_blank" rel="noopener">Get my free guide</a>':'')+'<button class="cl" type="button">Flip back ↺</button></div></div>';
+ document.body.appendChild(fx);document.body.style.overflow='hidden';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){fx.classList.add('on');});});
+ fx.addEventListener('click',function(e){if(e.target===fx||e.target.closest('.cl'))close(fx);});
+ fx.addEventListener('keydown',function(e){if(e.key==='Escape')close(fx);});
+ fx.querySelector('.cl').focus();}
 gal.querySelectorAll('figure').forEach(function(f){
- var cap=f.querySelector('figcaption'); if(!cap) return; var k=cap.textContent.trim(), t=F[k]; if(!t) return;
- var fc=document.createElement('div'); fc.className='fc';
- var fr=document.createElement('div'); fr.className='ff';
- while(f.firstChild) fr.appendChild(f.firstChild);
- if(f.classList.contains('guide')){fr.innerHTML='<b>Optimising your internal health</b><span>Free guide · tap to see what’s inside</span>';}
- var tag=document.createElement('span'); tag.className='tap'; tag.textContent='Tap ↻'; fr.appendChild(tag);
- var bk=document.createElement('div'); bk.className='fb';
- bk.innerHTML='<div class="pl">'+t[0]+'</div><h4>'+k+'</h4><p>'+t[1]+'</p>'+(t[2]?'<a class="go" href="'+GUIDE+'" target="_blank" rel="noopener">Get my free guide</a>':'')+'<div class="bk">Tap to flip back ↺</div>';
- fc.appendChild(fr); fc.appendChild(bk); f.appendChild(fc);
- f.classList.add('flip'); f.setAttribute('tabindex','0'); f.setAttribute('role','button'); f.setAttribute('aria-label',k+': tap to read more');
- function tog(e){ if(e.target.closest('a')) return; f.classList.toggle('on'); f.setAttribute('aria-pressed',f.classList.contains('on')); }
- f.addEventListener('click',tog); f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e);} });
+ var cap=f.querySelector('figcaption'); if(!cap) return; var k=cap.textContent.trim(); if(!F[k]) return;
+ var tag=document.createElement('span'); tag.className='tap'; tag.textContent='Tap ↻'; f.appendChild(tag);
+ f.classList.add('flipx'); f.setAttribute('tabindex','0'); f.setAttribute('role','button'); f.setAttribute('aria-label',k+': tap to read more');
+ f.addEventListener('click',function(){open(f,k);});
+ f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(f,k);}});
 });
 })();
 </script>
