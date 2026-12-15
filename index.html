@@ -521,7 +521,7 @@ calf:{n:'Shin and calf',f:[82,370],b:[82,356],chain:['knee','foot'],
  sym:['shot','stiff_am','runworse','hop','snap','night','ache','swell'],on:['sprint','push','contact','gradual','unsure'],
  c:[{n:'Calf strain',p:'Fibres in the calf muscle tear, often when pushing off or accelerating. It can feel like you\'ve been kicked.',s:{c_belly:4},y:{shot:4},o:{sprint:2,push:2}},
   {n:'Achilles tendon pain (Achilles tendinopathy)',p:'The Achilles is the big tendon above the heel. Too much load too soon makes it sore and stiff, often worst in the morning.',s:{c_ach:4},y:{stiff_am:3},o:{gradual:2}},
-  {n:'Achilles rupture',p:'The Achilles tears through. You often hear a snap and can\'t push up onto your toes.',s:{c_ach:2},y:{snap:6},o:{push:2},u:'Go to A&E today.'},
+  {n:'Achilles rupture',p:'The Achilles tears through. You often hear a snap and can\'t push up onto your toes.',s:{c_ach:2},y:{snap:6},o:{push:2},u:'Go to an emergency department today.'},
   {n:'Shin splints (medial tibial stress syndrome)',p:'The inner edge of the shin bone gets sore when running load goes up faster than the bone and muscles can cope with.',s:{sh_in:4},y:{runworse:2},o:{gradual:2}},
   {n:'Bone stress injury (stress fracture)',p:'The bone gets overloaded and starts to crack. You feel one very sore spot on the bone that gets worse with impact.',s:{sh_spot:4},y:{hop:3,night:1},o:{gradual:1},u:'Get this assessed soon and stop impact until you do.'}]},
 ankle:{n:'Ankle',f:[82,408],b:[82,408],chain:['knee','hip'],
@@ -532,7 +532,7 @@ ankle:{n:'Ankle',f:[82,408],b:[82,408],chain:['knee','hip'],
   {n:'Recurring ankle sprains (chronic ankle instability)',p:'After a sprain that wasn\'t fully rehabbed, the ankle keeps rolling. Balance and strength haven\'t come back yet.',s:{a_out:1},y:{repeat:5},o:{roll:1}},
   {n:'Front of ankle pinching (anterior impingement)',p:'Bone or soft tissue pinches at the front of the ankle when the knee goes forward over the toes.',s:{a_front:4},y:{pinchf:4},o:{gradual:2}},
   {n:'Inside ankle sprain or tendon irritation',p:'The ligament or tendons on the inside of the ankle get sprained or overloaded.',s:{a_in:4},y:{},o:{twout:1,gradual:1}},
-  {n:'Possible broken bone',p:'If you couldn\'t take four steps straight after, or the bone itself is sore to press, it needs an X-ray to rule out a break.',s:{},y:{noweight:5},o:{},u:'Get an X-ray. A minor injury unit or A&E can do this.'}]},
+  {n:'Possible broken bone',p:'If you couldn\'t take four steps straight after, or the bone itself is sore to press, it needs an X-ray to rule out a break.',s:{},y:{noweight:5},o:{},u:'Get an X-ray. An urgent care clinic or emergency department can do this.'}]},
 foot:{n:'Foot',f:[84,430],b:[82,430],chain:['ankle','calf'],
  spots:[['f_heel','Bottom of the heel','b',82,432],['f_mid','Top or middle of the foot','f',84,426],['f_toe','Big toe','f',90,436]],
  sym:['first','impact','toe','night','swell'],on:['contact','twist','gradual','unsure'],
@@ -774,6 +774,18 @@ const SPR_BY={neck:['stay','around','head','shblade','upperarm','arm','shock','m
  knee:['stay','around','thigh','hipup','shin','moves'],calf:['stay','around','kneeup','footdn','shock','moves'],ankle:['stay','around','shin','toes','shock','moves'],foot:['stay','around','toes','ankleup','shock','moves']};
 const SPR_LBL={neckup:'Up into my neck',down:'Down my leg',pastknee:'Past my knee, into my shin or foot'};
 function spreadFor(){const ks=SPR_BY[S.region];if(!ks)return SPREAD;return ks.map(k=>{const f=SPREAD.find(x=>x[0]==k);return [k,SPR_LBL[k]||f[1]]})}
+const CHECK={
+neck:{a:['upper back (thoracic spine)','shoulder blades','shoulders','head and jaw position'],w:'A stiff upper back makes your neck do extra work, and how well your shoulder blades are controlled decides how much load your neck takes every time you use your arms.'},
+shoulder:{a:['neck','upper back (thoracic spine)','shoulder blade','rib cage','elbow','hips and trunk'],w:'Your shoulder sits on your shoulder blade, and your shoulder blade sits on your rib cage and upper back. If your upper back is stiff or your shoulder blade doesn\'t move well, the shoulder takes the hit. When you throw, tackle or hold someone off, power also comes from your legs and trunk.'},
+lowback:{a:['pelvis','hips','rib cage and upper back','hamstrings','core control'],w:'If your hips are stiff or your pelvis tips, your lower back moves more than it should to make up for it. A stiff upper back and rib cage do the same from above.'},
+hip:{a:['lower back','pelvis','knee','ankle and foot','core and inner thigh muscles'],w:'Your hip sits between your back and your leg. How your pelvis and lower back move, and how your knee and foot land, all change the load going through the hip.'},
+hamstring:{a:['lower back','pelvis','hip','glutes (buttock muscles)','knee'],w:'Hamstrings often get overloaded when the glutes don\'t do their share, when the pelvis tips forward, or when the lower back irritates the nerve that runs down the leg.'},
+thigh:{a:['hip','pelvis','knee','lower back'],w:'The front thigh muscles cross both the hip and the knee, so stiffness or poor control at either end puts more strain through the muscle.'},
+knee:{a:['hip','pelvis','ankle','foot','lower back'],w:'Your knee mostly does what your hip and foot tell it to. Weak hips let the knee drop inwards, and a stiff ankle or a foot that rolls in changes how it lands.'},
+calf:{a:['ankle','foot','knee','hip','lower back'],w:'Your calf and Achilles soak up force every single step. A stiff ankle, how your foot lands, and how well your hip and knee share the load all change how hard it works. Your lower back can also send pain into the calf.'},
+ankle:{a:['foot','knee','hip','balance and control'],w:'After an ankle sprain, balance and hip control often drop, which is why ankles keep going again. Your foot below, and your knee and hip above, all change how the ankle lands.'},
+foot:{a:['ankle','calf','knee','hip'],w:'A tight calf or stiff ankle puts more load through the foot, and your knee and hip decide how your foot hits the ground.'}};
+function checkList(){const c=CHECK[S.region];return c?c.a:(REG[S.region]?REG[S.region].chain.map(x=>REG[x].n.toLowerCase()):[])}
 function referNote(){const s=S.spread||[],r=S.region,has=k=>s.includes(k);let t=[];
  if(r=='knee'&&(has('groin')||has('thigh')))t.push('Knee pain that comes with groin or thigh pain can actually be coming from the hip. The hip often sends pain down to the knee.');
  if((r=='hip')&&(has('knee')||has('thigh')))t.push('Hip problems often send pain down the thigh and into the knee, so the sore spot isn\'t always the cause.');
@@ -884,7 +896,7 @@ function render(anim=true){
   <div class="btnrow"><button class="go" id="next">${S.flags.length?'Next':'None of these apply'}</button></div>`;return}
  if(step=='result'){drawBody('result');setVB(FULL,anim?650:0);cap.textContent='The body works as one system';
   let html=`<h2>What it could be</h2>`;
-  if(S.flags.length)html+=`<div class="alert"><b>Please get checked first.</b><p style="margin:6px 0 0">Some of your answers need a doctor before anything else. Call NHS 111 or see your GP today. If it's severe or getting worse fast, call 999 or go to A&E.</p></div>`;
+  if(S.flags.length)html+=`<div class="alert"><b>Please get checked first.</b><p style="margin:6px 0 0">Some of your answers need a doctor before anything else. Please see a doctor today. If it's severe or getting worse fast, go to your nearest emergency department or call your local emergency number.</p></div>`;
   if(R){const sc=scoreConds();S.links=sc.map(x=>x.c.n);const tk=topKind(),me=mechanical();S.kind=tk;S.mech=me;
    if(tk)html+=`<div class="ptype"><span>Type of pain</span><b>Most likely ${KINDTXT[tk][0].toLowerCase()} pain</b><p>${esc(KINDTXT[tk][1])}</p></div>`;
    html+=kindBars(false);
@@ -893,7 +905,7 @@ function render(anim=true){
    if(!sc.length)html+=`<p class="lead">Your answers don't point clearly at one thing. That's normal, and it's exactly what the call is for.</p>`;
    sc.forEach((x,i)=>{html+=`<div class="cond" style="animation-delay:${i*.15}s"><span class="tag${i?' o':''}">${i?'Also possible':'Closest match'}</span><h3>${esc(x.c.n)}</h3><p>${esc(x.c.p)}</p><div class="fit">Fits because: ${esc(x.why.slice(0,4).join(', '))}</div>${x.c.u?`<div class="urg">${esc(x.c.u)}</div>`:''}</div>`});
    const rn=referNote();if(rn.length)html+=`<div class="note"><b style="color:var(--ink)">Where your pain travels:</b> ${esc(rn.join(' '))}</div>`;
-   html+=`<div class="note"><b style="color:var(--ink)">Why I'd also check your ${R.chain.map(c=>REG[c].n.toLowerCase()).join(' and ')}:</b> pain often shows up in one place because something above or below isn't doing its job. That's how I got out of my own hip injury: I fixed the root, not just the sore bit.</div>`}
+   html+=`<div class="note"><b style="color:var(--ink)">What I'd check above and below:</b> your ${esc(checkList().join(', ').replace(/, ([^,]*)$/,' and $1'))}.<br><span style="display:block;margin-top:6px">${esc((CHECK[S.region]||{}).w||'Pain often shows up in one place because something above or below isn\'t doing its job.')}</span><span style="display:block;margin-top:6px">That's how I got out of my own hip injury: I fixed the root, not just the sore bit.</span></div>`}
   else{S.links=[];html+=`<p class="lead">Thanks. I'll go through this with you on the call.</p>`}
   html+=`<p class="hint">This isn't a diagnosis. Only a proper assessment can tell you what it is.</p><button class="go" id="next">Step 2: see if you qualify</button>`;
   panel.innerHTML=html;return}
@@ -950,7 +962,7 @@ function notes(){const L=[],d=S.d,lab=(arr,list)=>arr.map(k=>(list.find(x=>x[0]=
   if(S.sym.length)L.push('Other symptoms: '+S.sym.map(k=>SYM[k]).join('; '));L.push('Started: '+(ON[S.onset]||'')+' | How long: '+S.dur);L.push('Pain at worst: '+S.pain+'/10');
   if(S.kind)L.push('Pain type read: '+KINDTXT[S.kind][0]+' | '+(S.mech=='mech'?'Mechanical (changes with movement)':S.mech=='non'?'NON-MECHANICAL: check with GP':'Unclear'));
   L.push('Scans: '+S.scans.join(', ')+(S.scanNote?' | Said: '+S.scanNote:''));L.push('Red flags: '+(S.flags.length?S.flags.map(i=>FLAGS[i]).join('; '):'none'));
-  if(S.links&&S.links.length)L.push('Shown as possible links: '+S.links.join('; '));if(R)L.push('Check above and below: '+R.chain.map(c=>REG[c].n).join(', '))}
+  if(S.links&&S.links.length)L.push('Shown as possible links: '+S.links.join('; '));if(R)L.push('Check above and below: '+checkList().join(', '))}
  else{const q=QUAL.find(x=>x.id==S.q);L.push('PATH: PERFORMANCE');L.push('Focus: '+q.n);L.push('Where they lose out: '+S.lose.join('; '));L.push('Suggested tests: '+q.test.join('; '))}
  return L.join('\n')}
 
