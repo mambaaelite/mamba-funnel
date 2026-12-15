@@ -540,7 +540,10 @@ foot:{n:'Foot',f:[84,430],b:[82,430],chain:['ankle','calf'],
   {n:'Bone stress in the foot',p:'One of the foot bones gets overloaded from running and impact.',s:{f_mid:4},y:{impact:3,night:1},o:{gradual:1},u:'Get this assessed soon and stop impact until you do.'},
   {n:'Turf toe (big toe sprain)',p:'The big toe joint gets bent too far back, which is common on artificial pitches.',s:{f_toe:4},y:{toe:3},o:{contact:1,twist:1}}]}
 };
-const FLAGS=['I can\'t put weight on it, or it looks out of shape','Numbness between my legs, or changes to my bladder or bowels','Numbness, pins and needles or weakness that\'s spreading or getting worse','The joint is hot, red and swollen and I feel feverish or unwell','Pain at night that doesn\'t ease in any position','My calf is hot, swollen and tender and I haven\'t hurt it','I hit my head and have headaches, dizziness or feel foggy','I\'ve lost weight without trying, or feel generally unwell'];
+const FLAGS=['I can\'t put weight on it, or it looks out of shape','Numbness between my legs or around my bottom, or changes to my bladder or bowels','Numbness, pins and needles or weakness that\'s spreading or getting worse','The joint is hot, red and swollen and I feel feverish or unwell','Pain at night that doesn\'t ease in any position','My calf is hot, swollen and tender and I haven\'t hurt it','I hit my head and have headaches, dizziness or feel foggy','I\'ve lost weight without trying, feel generally unwell, or have had cancer before','Pins and needles or weakness in both arms or both hands','Dizziness, double vision, trouble speaking or swallowing, or blackouts when I move my neck','My hands feel clumsy, or my walking or balance has changed','Pins and needles or weakness in both legs','Chest pain or shortness of breath that comes with the shoulder or arm pain','My foot drops or slaps on the ground when I walk','My back pain started after a big fall or crash','My shoulder looks out of shape, or came out of place and is still out'];
+const FLAG_BY={neck:[9,8,10,2,6,4,7,12],shoulder:[15,12,8,2,3,6,4,7],lowback:[1,11,13,14,2,4,7,3],hip:[0,1,11,13,2,3,4,7],hamstring:[0,1,13,2,5,4,7],thigh:[0,5,2,3,4,7],knee:[0,3,5,2,4,7],calf:[0,5,13,2,3,4,7],ankle:[0,5,13,3,2,4,7],foot:[0,5,13,3,2,4,7]};
+const FLAG_HDR={neck:'neck checks',shoulder:'shoulder and neck checks',lowback:'lower back checks',hip:'hip and lower back checks'};
+function flagsFor(){return FLAG_BY[S.region]||FLAGS.map((f,i)=>i)}
 const DUR=['Less than 2 weeks','2 to 6 weeks','6 weeks to 3 months','More than 3 months','It keeps coming back'];
 const SCANS=['No scans','X-ray','MRI','Ultrasound','CT scan'];
 
@@ -764,12 +767,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnima
 
 /* ---------- deeper pain questions ---------- */
 const FEEL=[['sharp','Sharp or stabbing'],['ache','Dull ache'],['burn','Burning'],['tingle','Pins and needles or tingling'],['numb','Numb'],['throb','Throbbing'],['tight','Tight or stiff'],['deep','Deep, hard to point to'],['catch','Catches, clicks or locks']];
-const SPREAD=[['stay','Stays in one spot'],['around','Spreads around it'],['down','Down my leg or arm'],['pastknee','Past my knee, to shin or foot'],['shock','Shoots like a shock'],['buttock','Into my buttock'],['groin','Into my groin'],['thigh','Down my thigh'],['knee','Into my knee'],['neckup','Up to neck or shoulder blade'],['arm','Down my arm to my hand'],['moves','Moves about']];
+const SPREAD=[['stay','Stays in one spot'],['around','Spreads around it'],['down','Down my leg or arm'],['pastknee','Past my knee, to shin or foot'],['shock','Shoots like a shock'],['buttock','Into my buttock'],['groin','Into my groin'],['thigh','Down my thigh'],['knee','Into my knee'],['neckup','Up to neck or shoulder blade'],['arm','Down my arm to my hand'],['moves','Moves about'],['head','Up into my head'],['shblade','Into my shoulder blade'],['upperarm','Down to my elbow'],['lowbk','Up into my lower back'],['hipup','Up into my hip'],['shin','Down into my shin'],['footdn','Down into my ankle or foot'],['toes','Into my toes'],['ankleup','Up into my ankle or shin'],['kneeup','Up to my knee']];
+const SPR_BY={neck:['stay','around','head','shblade','upperarm','arm','shock','moves'],shoulder:['stay','around','neckup','shblade','upperarm','arm','shock','moves'],
+ lowback:['stay','around','buttock','groin','thigh','down','pastknee','shock','moves'],hip:['stay','around','groin','buttock','thigh','knee','lowbk','shock','moves'],
+ hamstring:['stay','around','buttock','lowbk','pastknee','shock','moves'],thigh:['stay','around','groin','hipup','knee','shock','moves'],
+ knee:['stay','around','thigh','hipup','shin','moves'],calf:['stay','around','kneeup','footdn','shock','moves'],ankle:['stay','around','shin','toes','shock','moves'],foot:['stay','around','toes','ankleup','shock','moves']};
+const SPR_LBL={down:'Down my leg',pastknee:'Past my knee, into my shin or foot'};
+function spreadFor(){const ks=SPR_BY[S.region];if(!ks)return SPREAD;return ks.map(k=>{const f=SPREAD.find(x=>x[0]==k);return [k,SPR_LBL[k]||f[1]]})}
 function referNote(){const s=S.spread||[],r=S.region,has=k=>s.includes(k);let t=[];
  if(r=='knee'&&(has('groin')||has('thigh')))t.push('Knee pain that comes with groin or thigh pain can actually be coming from the hip. The hip often sends pain down to the knee.');
  if((r=='hip')&&(has('knee')||has('thigh')))t.push('Hip problems often send pain down the thigh and into the knee, so the sore spot isn\'t always the cause.');
  if((r=='lowback'||r=='hamstring'||r=='hip')&&(has('buttock')||has('down')||has('pastknee')))t.push('Your lower back can send pain into your buttock and down your leg. Pain that goes past the knee, or comes with pins and needles, points more towards an irritated nerve (sciatica-type pain).');
  if((r=='shoulder'||r=='neck')&&(has('neckup')||has('arm')))t.push('Your neck can send pain into your shoulder, shoulder blade and down your arm. I\'ll check your neck as well as your shoulder.');
+ if((r=='shoulder'||r=='neck')&&(has('shblade')||has('upperarm'))&&!t.some(x=>x.includes('neck can send')))t.push('Your neck can send pain into your shoulder blade and down your arm. I\'ll check your neck as well as your shoulder.');
+ if(r=='neck'&&has('head'))t.push('Neck stiffness often sends pain up into the back of the head. This is very common and usually settles when the neck moves better.');
+ if((r=='hip'||r=='hamstring')&&has('lowbk'))t.push('When the pain links up with your lower back, the back can be part of the problem. I\'ll check your back as well.');
+ if((r=='knee'||r=='thigh')&&has('hipup'))t.push('Pain that links up to your hip can mean the hip is driving it. I\'ll check your hip too.');
  if(has('shock')&&!t.length)t.push('Shooting, electric-shock pain usually means a nerve is involved, not just the muscle or joint.');
  if((r=='calf'||r=='ankle'||r=='foot'||r=='thigh')&&(has('down')||has('pastknee')||has('buttock')))t.push('Leg pain that travels can start higher up, in your back or hip. I\'ll check above the sore spot too.');
  return t}
@@ -844,7 +857,7 @@ function render(anim=true){
   panel.innerHTML=`<h2>What does it feel like?</h2><p class="lead">Pick every word that fits. This tells me if it's more likely muscle, tendon, joint, ligament, nerve or bone.</p>
   <div class="chips">${FEEL.map(([k,l])=>chip('feel',k,l,S.feel.includes(k))).join('')}</div>
   <p class="q">Is it there all the time?</p><div class="chips">${CONS.map(k=>chip('cons',k,k,S.cons==k)).join('')}</div>
-  <p class="q">Does the pain spread or travel anywhere else?</p><p class="hint">Pain you feel in one place can come from somewhere else. This is called referred pain. Tick all that fit.</p><div class="chips">${SPREAD.map(([k,l])=>chip('spread',k,l,S.spread.includes(k))).join('')}</div>
+  <p class="q">Does the pain spread or travel anywhere else?</p><p class="hint">Pain you feel in one place can come from somewhere else. This is called referred pain. Tick all that fit.</p><div class="chips">${spreadFor().map(([k,l])=>chip('spread',k,l,S.spread.includes(k))).join('')}</div>
   ${kindBars(true)}<button class="go" id="next" ${S.feel.length&&S.cons&&S.spread.length?'':'disabled'}>Next</button>`;return}
  if(step=='pattern'){
   panel.innerHTML=`<h2>When is it worst?</h2><p class="lead">Tick all that apply.</p>
@@ -866,8 +879,8 @@ function render(anim=true){
   <div class="chips">${SCANS.map(k=>chip('scans',k,k,S.scans.includes(k))).join('')}</div>
   ${S.scans.length&&!S.scans.includes('No scans')?`<p class="q">What did it say? (if you know)</p><textarea id="scanNote" placeholder="For example: grade 1 MCL sprain, no tear">${esc(S.scanNote)}</textarea>`:''}
   <button class="go" id="next" ${S.scans.length?'':'disabled'}>Next</button>`;return}
- if(step=='flags'){panel.innerHTML=`<h2>Quick safety check</h2><p class="lead">Do any of these apply to you right now?</p>
-  <div class="chips">${FLAGS.map((f,i)=>chip('flags',i,f,S.flags.includes(i))).join('')}</div>
+ if(step=='flags'){panel.innerHTML=`<h2>Quick safety check</h2><p class="lead">Do any of these apply to you right now?${FLAG_HDR[S.region]?' These are the '+FLAG_HDR[S.region]+' a physio would ask about.':''}</p>
+  <div class="chips">${flagsFor().map(i=>chip('flags',i,FLAGS[i],S.flags.includes(i))).join('')}</div>
   <div class="btnrow"><button class="go" id="next">${S.flags.length?'Next':'None of these apply'}</button></div>`;return}
  if(step=='result'){drawBody('result');setVB(FULL,anim?650:0);cap.textContent='The body works as one system';
   let html=`<h2>What it could be</h2>`;
@@ -993,7 +1006,7 @@ function sendHook(){if(!WEBHOOK_URL||S.sent)return;S.sent=true;try{const d=S.d,r
 
 function go(s){hist.push(step);step=s;render();panel.scrollTop=0;const ap=$('#app').getBoundingClientRect();if(ap.top<0||ap.top>innerHeight*.5)$('#app').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 function next(){const st=STEPS[S.path];let i=st.indexOf(step)+1;if(step=='body'&&S.region=='other')i=st.indexOf('sym');go(st[i])}
-function pickRegion(id,side){S.region=id;S.spot=null;S.sym=[];S.moves=[];S.links=[];
+function pickRegion(id,side){S.region=id;S.spot=null;S.sym=[];S.moves=[];S.links=[];S.spread=[];S.flags=[];
  if(id=='other'){render(false);return}
  if(side)S.side=side;else if(MID.includes(id))S.side='Middle';else if(S.side=='Middle')S.side=null;
  if(MID.includes(id)&&S.side!='Left'&&S.side!='Right')S.side='Middle';
